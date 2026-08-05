@@ -1,0 +1,33 @@
+import Link from "next/link";
+
+export function Hero() {
+  return (
+    <section className="flex flex-col gap-4">
+      <p className="text-sm font-medium text-foreground/60">Merhaba, ben</p>
+      <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
+        Ali Osman İlik
+      </h1>
+      <p className="text-lg font-medium text-foreground/80">
+        Frontend Developer
+      </p>
+      <p className="max-w-xl text-lg text-foreground/70">
+        React.js, Next.js ve TypeScript ile responsive ve ticari web
+        uygulamaları geliştiriyorum.
+      </p>
+      <div className="mt-2 flex flex-wrap gap-3">
+        <Link
+          href="#projects"
+          className="rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-colors hover:opacity-90"
+        >
+          Projelerimi Gör
+        </Link>
+        <Link
+          href="#contact"
+          className="rounded-full border border-black/10 px-5 py-2.5 text-sm font-medium transition-colors hover:bg-black/4 dark:border-white/15 dark:hover:bg-white/8"
+        >
+          İletişime Geç
+        </Link>
+      </div>
+    </section>
+  );
+}

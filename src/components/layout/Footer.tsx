@@ -19,9 +19,13 @@ function LinkedinIcon(props: SVGProps<SVGSVGElement>) {
 }
 
 const socials = [
-  { href: "https://github.com/", label: "GitHub", icon: GithubIcon },
-  { href: "https://linkedin.com/", label: "LinkedIn", icon: LinkedinIcon },
-  { href: "mailto:19alioss03@gmail.com", label: "E-posta", icon: Mail },
+  { href: "https://github.com/alioss8", label: "GitHub", icon: GithubIcon },
+  {
+    href: "https://www.linkedin.com/in/aliosmanilik8",
+    label: "LinkedIn",
+    icon: LinkedinIcon,
+  },
+  { href: "mailto:aliosmanilik8@gmail.com", label: "E-posta", icon: Mail },
 ];
 
 export function Footer() {

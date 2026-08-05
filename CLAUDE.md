@@ -66,7 +66,7 @@ content/blog/        *.mdx blog yazıları (frontmatter: title, date, summary, t
 ## Milestone / Roadmap Durumu
 
 - [x] M1 — Scaffold + layout + nav/theme
-- [ ] M2 — Hakkımda + Yetenekler
+- [x] M2 — Hakkımda + Yetenekler
 - [ ] M3 — Projeler
 - [ ] M4 — CV / Deneyim
 - [ ] M5 — Blog (MDX)
