@@ -14,6 +14,7 @@ Kişisel portfolyo sitesi. İki amacı var: (1) yayınlanabilir bir portfolyo si
 - İkonlar: `lucide-react`
 - Blog: `gray-matter` + `next-mdx-remote/rsc`
 - Deploy: Vercel
+- Next.js 16: dinamik route `params` (ve `searchParams`) artık `Promise` — `page.tsx`/`generateMetadata` içinde `await params` ile çözülmeli (bkz. `AGENTS.md`).
 
 ## Klasör Yapısı
 
@@ -71,7 +72,7 @@ content/blog/        *.mdx blog yazıları (frontmatter: title, date, summary, t
 - [x] M2 — Hakkımda + Yetenekler
 - [x] M3 — Projeler
 - [x] M4 — CV / Deneyim
-- [ ] M5 — Blog (MDX)
+- [x] M5 — Blog (MDX)
 - [ ] M6 — İletişim + cila + deploy
 
 ## Agent İş Akışı Kuralları
