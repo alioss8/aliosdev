@@ -1,19 +1,7 @@
 import { Hero } from "@/components/sections/Hero";
 import { About } from "@/components/sections/About";
 import { SkillsGrid } from "@/components/sections/SkillsGrid";
-
-const placeholderSections = [
-  {
-    id: "projects",
-    title: "Projeler",
-    note: "M3'te doldurulacak.",
-  },
-  {
-    id: "contact",
-    title: "İletişim",
-    note: "M6'da doldurulacak.",
-  },
-];
+import { ProjectsGrid } from "@/components/sections/ProjectsGrid";
 
 export default function Home() {
   return (
@@ -29,14 +17,17 @@ export default function Home() {
         </div>
       </section>
 
-      {placeholderSections.map((section) => (
-        <section key={section.id} id={section.id} className="scroll-mt-20">
-          <h2 className="text-2xl font-semibold tracking-tight">
-            {section.title}
-          </h2>
-          <p className="mt-2 text-foreground/60">{section.note}</p>
-        </section>
-      ))}
+      <section id="projects" className="scroll-mt-20">
+        <h2 className="text-2xl font-semibold tracking-tight">Projeler</h2>
+        <div className="mt-4">
+          <ProjectsGrid />
+        </div>
+      </section>
+
+      <section id="contact" className="scroll-mt-20">
+        <h2 className="text-2xl font-semibold tracking-tight">İletişim</h2>
+        <p className="mt-2 text-foreground/60">M6&apos;da doldurulacak.</p>
+      </section>
     </div>
   );
 }

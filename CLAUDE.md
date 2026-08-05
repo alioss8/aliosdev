@@ -67,7 +67,7 @@ content/blog/        *.mdx blog yazıları (frontmatter: title, date, summary, t
 
 - [x] M1 — Scaffold + layout + nav/theme
 - [x] M2 — Hakkımda + Yetenekler
-- [ ] M3 — Projeler
+- [x] M3 — Projeler
 - [ ] M4 — CV / Deneyim
 - [ ] M5 — Blog (MDX)
 - [ ] M6 — İletişim + cila + deploy
