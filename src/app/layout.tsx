@@ -2,8 +2,13 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
+import { ScoreProvider } from "@/components/providers/ScoreProvider";
 import { Nav } from "@/components/layout/Nav";
 import { Footer } from "@/components/layout/Footer";
+import { Starfield } from "@/components/effects/Starfield";
+import { ViewTrigger } from "@/components/gamification/ViewTrigger";
+import { ScoreBadge } from "@/components/gamification/ScoreBadge";
+import { AchievementToast } from "@/components/gamification/AchievementToast";
 import { siteName, siteUrl } from "@/lib/site";
 
 const geistSans = Geist({
@@ -49,10 +54,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-background text-foreground">
+        <Starfield />
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          <Nav />
-          <main className="flex-1">{children}</main>
-          <Footer />
+          <ScoreProvider>
+            <Nav />
+            <main className="flex-1">{children}</main>
+            <ViewTrigger achievementId="footer">
+              <Footer />
+            </ViewTrigger>
+            <ScoreBadge />
+            <AchievementToast />
+          </ScoreProvider>
         </ThemeProvider>
       </body>
     </html>

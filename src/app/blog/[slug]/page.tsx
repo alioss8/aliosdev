@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { getAllSlugs, getPostBySlug } from "@/lib/blog";
 import { mdxComponents } from "@/components/blog/MDXComponents";
+import { AchievementOnMount } from "@/components/gamification/AchievementOnMount";
 
 export function generateStaticParams() {
   return getAllSlugs().map((slug) => ({ slug }));
@@ -48,6 +49,7 @@ export default async function BlogPostPage({
 
   return (
     <article className="mx-auto max-w-3xl px-6 py-24">
+      <AchievementOnMount id="blog-post" />
       <time className="text-sm text-foreground/50">
         {formatDate(post.date)}
       </time>

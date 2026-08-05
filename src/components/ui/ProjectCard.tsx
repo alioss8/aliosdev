@@ -1,8 +1,14 @@
+"use client";
+
 import { ExternalLink } from "lucide-react";
 import { GithubIcon } from "@/components/icons/BrandIcons";
 import type { Project } from "@/data/projects";
+import { useScore } from "@/components/providers/ScoreProvider";
 
 export function ProjectCard({ project }: { project: Project }) {
+  const { unlock } = useScore();
+  const onProjectClick = () => unlock("project-click");
+
   return (
     <article className="flex flex-col gap-3 rounded-2xl border border-black/10 p-6 dark:border-white/15">
       <h3 className="text-lg font-semibold tracking-tight">
@@ -25,6 +31,7 @@ export function ProjectCard({ project }: { project: Project }) {
             href={project.liveUrl}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={onProjectClick}
             className="focus-visible:ring-foreground/40 flex items-center gap-1.5 rounded-sm hover:text-foreground/70 focus-visible:ring-2 focus-visible:outline-none"
           >
             <ExternalLink size={16} />
@@ -36,6 +43,7 @@ export function ProjectCard({ project }: { project: Project }) {
             href={project.repoUrl}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={onProjectClick}
             className="focus-visible:ring-foreground/40 flex items-center gap-1.5 rounded-sm hover:text-foreground/70 focus-visible:ring-2 focus-visible:outline-none"
           >
             <GithubIcon className="h-4 w-4" />

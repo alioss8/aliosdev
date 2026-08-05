@@ -4,6 +4,7 @@ import { education } from "@/data/education";
 import { programs } from "@/data/programs";
 import { languages } from "@/data/languages";
 import { TimelineItem } from "@/components/ui/TimelineItem";
+import { AchievementOnMount } from "@/components/gamification/AchievementOnMount";
 
 export const metadata: Metadata = {
   title: "CV",
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
 export default function CvPage() {
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-16 px-6 py-24">
+      <AchievementOnMount id="cv-visit" />
       <div>
         <h1 className="text-3xl font-semibold tracking-tight">CV</h1>
         <p className="mt-2 text-foreground/60">

@@ -22,12 +22,14 @@ Kişisel portfolyo sitesi. İki amacı var: (1) yayınlanabilir bir portfolyo si
 src/app/            route'lar (page.tsx, layout.tsx, cv/, blog/, blog/[slug]/)
 src/components/
   layout/            Nav, Footer, ThemeToggle — site geneli iskelet
-  providers/          ThemeProvider gibi context sağlayıcılar
+  providers/          ThemeProvider, ScoreProvider gibi context sağlayıcılar
   sections/           Hero, About, SkillsGrid, ProjectsGrid, ContactSection — home page'e gömülen bloklar
   ui/                 ProjectCard, SkillBadge, TimelineItem, Badge gibi küçük, tekrar kullanılabilir sunum bileşenleri
   blog/               PostCard, MDXComponents
+  gamification/        ViewTrigger, AchievementOnMount, ScoreBadge, AchievementToast
+  effects/             Starfield (CSS yıldız arka planı)
 src/data/            skills.ts, projects.ts, experience.ts, education.ts — tipli içerik kaynakları
-src/lib/             utils.ts (cn() helper), blog.ts (getAllPosts/getPostBySlug)
+src/lib/             utils.ts (cn() helper), blog.ts (getAllPosts/getPostBySlug), achievements.ts (oyunlaştırma puan tanımları)
 content/blog/        *.mdx blog yazıları (frontmatter: title, date, summary, tags)
 ```
 
@@ -60,6 +62,24 @@ content/blog/        *.mdx blog yazıları (frontmatter: title, date, summary, t
 - `npm run build` — production build
 - `npm run lint` — ESLint
 - `npx tsc --noEmit` — tip kontrolü
+
+## Oyunlaştırma (Puan Sistemi)
+
+- Toplam 100 puan, 10 başarım x 10 puan (`src/lib/achievements.ts` — tek kaynak, yeni başarım eklemek için buraya bir kayıt eklemek yeterli).
+- Durum `localStorage` (`aliosdev-achievements` anahtarı) içinde saklanıyor; backend yok.
+- `ScoreProvider` (`src/components/providers/ScoreProvider.tsx`) kök layout'ta context olarak sağlanıyor; `useScore()` ile `unlock(id)` çağrılır, `unlock` idempotent'tir (aynı id ikinci kez tetiklenirse hiçbir şey olmaz).
+- Tetikleyici türleri:
+  - **Görünürlük tabanlı** → `<ViewTrigger achievementId="...">` ile bölümü sar (IntersectionObserver, %40 görünürlükte tek seferlik tetiklenir).
+  - **Sayfa ziyareti tabanlı** → sayfanın içine `<AchievementOnMount id="..." />` koy (server component sayfalarda da kullanılabilir, kendisi "use client").
+  - **Tıklama tabanlı** → ilgili component'i "use client" yap, `useScore().unlock(id)`'i onClick içinde çağır.
+- `ScoreBadge` sağ altta sabit puan rozeti + başarım checklist popover'ı; `AchievementToast` yeni başarım kazanılınca üstte kısa bildirim gösterir.
+- Yeni bir başarım eklerken: `achievements.ts`'e kayıt ekle → ilgili yere tetikleyiciyi bağla → toplam puanı (`totalPoints`) otomatik güncellenir (elle toplama gerekmez).
+
+## Yıldız Arka Planı
+
+- `src/components/effects/Starfield.tsx` + `globals.css`'teki `.stars-layer-sm/lg` — tamamen CSS (`radial-gradient` + `@keyframes twinkle`), JS/`Math.random()` yok (hydration mismatch riski olmaması için bilinçli tercih).
+- `currentColor` kullanıyor (`text-foreground/80` wrapper'dan miras alıyor) — light/dark tema değişince otomatik uyumlanır.
+- `prefers-reduced-motion: reduce` için animasyon kapatılıyor.
 
 ## Deploy Notları
 

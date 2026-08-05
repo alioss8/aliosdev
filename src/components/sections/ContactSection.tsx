@@ -1,5 +1,8 @@
+"use client";
+
 import { Mail } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/icons/BrandIcons";
+import { useScore } from "@/components/providers/ScoreProvider";
 
 const links = [
   {
@@ -20,6 +23,8 @@ const links = [
 ];
 
 export function ContactSection() {
+  const { unlock } = useScore();
+
   return (
     <section id="contact" className="scroll-mt-20">
       <h2 className="text-2xl font-semibold tracking-tight">İletişim</h2>
@@ -34,6 +39,7 @@ export function ContactSection() {
               href={href}
               target={href.startsWith("http") ? "_blank" : undefined}
               rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
+              onClick={() => unlock("contact-click")}
               className="focus-visible:ring-foreground/40 flex w-fit items-center gap-2.5 rounded-full text-sm text-foreground/80 transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:outline-none"
             >
               <Icon className="h-4 w-4 shrink-0" />
