@@ -13,7 +13,7 @@ const socials = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-black/10 dark:border-white/10">
+    <footer className="border-t border-black/10 print:hidden dark:border-white/10">
       <div className="mx-auto flex max-w-3xl flex-col items-center justify-between gap-4 px-6 py-8 text-sm text-foreground/70 sm:flex-row">
         <p>© {new Date().getFullYear()} Ali Osman İlik</p>
         <div className="flex items-center gap-4">

@@ -10,7 +10,7 @@ export function ScoreBadge() {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="fixed right-5 bottom-5 z-40 flex flex-col items-end gap-2">
+    <div className="fixed right-5 bottom-5 z-40 flex flex-col items-end gap-2 print:hidden">
       {open && (
         <div className="w-72 rounded-2xl border border-black/10 bg-background p-4 shadow-lg dark:border-white/15">
           <p className="text-sm font-semibold">Keşif Rozetleri</p>

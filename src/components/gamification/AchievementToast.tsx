@@ -14,7 +14,7 @@ export function AchievementToast() {
   return (
     <div
       key={lastUnlockedId}
-      className="toast-pop pointer-events-none fixed top-4 left-1/2 z-50"
+      className="toast-pop pointer-events-none fixed top-4 left-1/2 z-50 print:hidden"
     >
       <div className="rounded-full border border-black/10 bg-background px-4 py-2 text-sm font-medium shadow-lg dark:border-white/15">
         +{achievement.points} puan — {achievement.label}

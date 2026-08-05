@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { ScoreProvider } from "@/components/providers/ScoreProvider";
@@ -9,6 +10,8 @@ import { Starfield } from "@/components/effects/Starfield";
 import { ViewTrigger } from "@/components/gamification/ViewTrigger";
 import { ScoreBadge } from "@/components/gamification/ScoreBadge";
 import { AchievementToast } from "@/components/gamification/AchievementToast";
+import { Confetti } from "@/components/gamification/Confetti";
+import { CommandPalette } from "@/components/command/CommandPalette";
 import { siteName, siteUrl } from "@/lib/site";
 
 const spaceGrotesk = Space_Grotesk({
@@ -65,8 +68,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </ViewTrigger>
             <ScoreBadge />
             <AchievementToast />
+            <Confetti />
+            <CommandPalette />
           </ScoreProvider>
         </ThemeProvider>
+        <Analytics />
       </body>
     </html>
   );

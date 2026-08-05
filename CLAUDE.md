@@ -13,29 +13,37 @@ Kişisel portfolyo sitesi. İki amacı var: (1) yayınlanabilir bir portfolyo si
 - Dark mode: `next-themes` (`attribute="class"`), Tailwind tarafında `@custom-variant dark (&:where(.dark, .dark *));` ile eşleşiyor
 - İkonlar: `lucide-react`
 - Blog: `gray-matter` + `next-mdx-remote/rsc`
+- İletişim formu: `resend` (API route üzerinden, `RESEND_API_KEY` gerektirir)
+- Analytics: `@vercel/analytics`
 - Deploy: Vercel
 - Next.js 16: dinamik route `params` (ve `searchParams`) artık `Promise` — `page.tsx`/`generateMetadata` içinde `await params` ile çözülmeli (bkz. `AGENTS.md`).
 
 ## Klasör Yapısı
 
 ```
-src/app/            route'lar (page.tsx, layout.tsx, cv/, blog/, blog/[slug]/)
+src/app/            route'lar
+  page.tsx, layout.tsx, not-found.tsx
+  cv/, blog/, blog/[slug]/
+  projects/, projects/[slug]/
+  api/contact/route.ts          — iletişim formu POST endpoint'i
+  api/og/project/[slug]/route.tsx — next/og ile üretilen proje kart görselleri
 src/components/
   layout/            Nav, Footer, ThemeToggle — site geneli iskelet
   providers/          ThemeProvider, ScoreProvider gibi context sağlayıcılar
-  sections/           Hero, About, SkillsGrid, ProjectsGrid, ContactSection — home page'e gömülen bloklar
-  ui/                 ProjectCard, SkillBadge, TimelineItem, Badge gibi küçük, tekrar kullanılabilir sunum bileşenleri
+  sections/           Hero, About, SkillsGrid, ProjectsGrid, ContactSection, ContactForm — home page'e gömülen bloklar
+  ui/                 ProjectCard, SkillBadge, TimelineItem, PrintButton gibi küçük, tekrar kullanılabilir sunum bileşenleri
   blog/               PostCard, MDXComponents
-  gamification/        ViewTrigger, AchievementOnMount, ScoreBadge, AchievementToast
+  gamification/        ViewTrigger, AchievementOnMount, ScoreBadge, AchievementToast, Confetti
+  command/             CommandPalette, CommandPaletteTrigger (Cmd/Ctrl+K)
   effects/             Starfield (CSS yıldız arka planı)
 src/data/            skills.ts, projects.ts, experience.ts, education.ts — tipli içerik kaynakları
-src/lib/             utils.ts (cn() helper), blog.ts (getAllPosts/getPostBySlug), achievements.ts (oyunlaştırma puan tanımları)
+src/lib/             utils.ts (cn() helper), blog.ts (getAllPosts/getPostBySlug), achievements.ts (oyunlaştırma puan tanımları), achievementStore.ts, commandPaletteStore.ts (useSyncExternalStore tabanlı harici store'lar)
 content/blog/        *.mdx blog yazıları (frontmatter: title, date, summary, tags)
 ```
 
 ## İçerik Ekleme Kuralları
 
-- **Yeni proje** → `src/data/projects.ts` içindeki diziye bir obje ekle (`slug, title, description, tags, repoUrl, liveUrl, image, featured`).
+- **Yeni proje** → `src/data/projects.ts` içindeki diziye bir obje ekle (`slug, title, description, tags, repoUrl, liveUrl, highlights[]`). Kart/detay sayfası görseli otomatik üretilir (`/api/og/project/[slug]`), ayrı bir dosya yüklemek gerekmez.
 - **Yeni yetenek/skill** → `src/data/skills.ts` içine `{ name, category, icon }` ekle.
 - **Yeni CV/deneyim kaydı** → `src/data/experience.ts` veya `education.ts` içine `{ role, org, start, end, bullets[] }` ekle.
 - **Yeni bootcamp/hackathon kaydı** → `src/data/programs.ts` içine `{ type: "Bootcamp" | "Hackathon", title, description }` ekle.
@@ -81,10 +89,38 @@ content/blog/        *.mdx blog yazıları (frontmatter: title, date, summary, t
 - `currentColor` kullanıyor (`text-foreground/80` wrapper'dan miras alıyor) — light/dark tema değişince otomatik uyumlanır.
 - `prefers-reduced-motion: reduce` için animasyon kapatılıyor.
 
+## Cmd/Ctrl+K Komut Paleti
+
+- `src/components/command/CommandPalette.tsx` — hand-rolled (yeni dependency yok), `commandPaletteStore.ts` (useSyncExternalStore tabanlı) ile açık/kapalı durumu tutuluyor.
+- `commands` dizisine yeni bir kayıt eklemek yeni bir komut eklemek için yeterli (`{ id, label, group, action }`).
+- `CommandPaletteTrigger` Nav'da görünen ⌘K butonu — klavye kısayolu bilmeyenler için keşif noktası.
+
+## Proje Görselleri ve Detay Sayfaları
+
+- `/api/og/project/[slug]/route.tsx` — `next/og` (`ImageResponse`) ile proje başlığı + etiketlerinden generate edilen kart görseli, build-time'da statik olarak üretilir (`generateStaticParams`). Gerçek screenshot/asset yüklemeye gerek yok.
+- `/projects` (tüm projeler) ve `/projects/[slug]` (case-study detay sayfası, `highlights[]` alanını render eder) route'ları eklendi.
+
+## CV PDF İndirme
+
+- Gerçek bir PDF dosyası üretmiyoruz — `/cv` sayfasındaki "PDF olarak indir" butonu (`PrintButton`) `window.print()` tetikliyor; kullanıcı tarayıcının "PDF olarak kaydet" seçeneğiyle indiriyor.
+- Nav, Footer, Starfield, ScoreBadge, AchievementToast, Confetti, CommandPalette gibi UI-only elemanlar `print:hidden` ile yazdırmada gizleniyor; `globals.css`'teki `@media print` bloğu tema ne olursa olsun açık renk şemasını zorluyor (okunabilir çıktı için).
+
+## 100/100 Konfeti
+
+- `src/components/gamification/Confetti.tsx` — canvas + `requestAnimationFrame` ile hand-rolled (yeni dependency yok), `score === total` olduğunda bir kez tetiklenir (`useRef` guard), `prefers-reduced-motion` saygılı.
+
+## İletişim Formu (Resend)
+
+- `src/components/sections/ContactForm.tsx` (client, fetch ile `/api/contact`'a POST) + `src/app/api/contact/route.ts` (server, `resend` paketi).
+- **`RESEND_API_KEY` ortam değişkeni olmadan form 503 döner** ve kullanıcıya "form şu an devre dışı" mesajı gösterilir — mailto/GitHub/LinkedIn linkleri her zaman çalışır durumda kalır.
+- Kurulum: resend.com'da ücretsiz hesap → API key al → local'de `.env.local` (`.env.example`'ı kopyala), Vercel'de proje ayarlarına aynı key'i ekle.
+- Gönderen adres şu an Resend'in sandbox adresi (`onboarding@resend.dev`) — özel domain doğrulanırsa `route.ts`'teki `from` alanı güncellenmeli.
+
 ## Deploy Notları
 
 - Vercel, Next.js'i otomatik algılıyor; `vercel.json` yok.
-- MVP için env var gerekmiyor. Gerçek contact formu eklenirse (M6, opsiyonel) `RESEND_API_KEY` Vercel proje ayarlarına + `.env.example` repoya eklenecek.
+- **`RESEND_API_KEY`** — iletişim formunun gerçekten e-posta göndermesi için gerekli (yukarıya bkz). Yoksa form nazikçe devre dışı kalır, site genel olarak bozulmaz.
+- `@vercel/analytics` otomatik çalışır, ek env var/kurulum gerektirmez (yalnızca Vercel'de deploy edilince veri toplamaya başlar).
 
 ## Milestone / Roadmap Durumu
 
@@ -94,6 +130,10 @@ content/blog/        *.mdx blog yazıları (frontmatter: title, date, summary, t
 - [x] M4 — CV / Deneyim
 - [x] M5 — Blog (MDX)
 - [x] M6 — İletişim + cila + deploy
+- [x] M7 — Oyunlaştırma (100 puan) + yıldız arka planı
+- [x] M8 — Font (Space Grotesk + JetBrains Mono)
+- [x] M9 — 404, proje görselleri/detay sayfaları, konfeti, komut paleti, Vercel Analytics, CV PDF, iletişim formu (Resend key bekliyor)
+- [ ] M10 — İngilizce dil desteği (i18n) — büyük kapsamlı, ayrı faz
 
 ## Agent İş Akışı Kuralları
 

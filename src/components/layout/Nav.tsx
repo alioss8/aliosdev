@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
+import { CommandPaletteTrigger } from "@/components/command/CommandPaletteTrigger";
 
 const links = [
   { href: "/#about", label: "Hakkımda" },
@@ -12,7 +13,7 @@ const links = [
 
 export function Nav() {
   return (
-    <header className="sticky top-0 z-50 border-b border-black/10 bg-background/80 backdrop-blur dark:border-white/10">
+    <header className="sticky top-0 z-50 border-b border-black/10 bg-background/80 backdrop-blur print:hidden dark:border-white/10">
       <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-4 px-6 py-4">
         <Link
           href="/"
@@ -31,7 +32,10 @@ export function Nav() {
             </Link>
           ))}
         </nav>
-        <ThemeToggle />
+        <div className="flex items-center gap-3">
+          <CommandPaletteTrigger />
+          <ThemeToggle />
+        </div>
       </div>
     </header>
   );

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Hero } from "@/components/sections/Hero";
 import { About } from "@/components/sections/About";
 import { SkillsGrid } from "@/components/sections/SkillsGrid";
@@ -26,7 +27,15 @@ export default function Home() {
       </ViewTrigger>
 
       <section id="projects" className="scroll-mt-20">
-        <h2 className="text-2xl font-semibold tracking-tight">Projeler</h2>
+        <div className="flex items-baseline justify-between gap-4">
+          <h2 className="text-2xl font-semibold tracking-tight">Projeler</h2>
+          <Link
+            href="/projects"
+            className="focus-visible:ring-foreground/40 rounded-sm text-sm font-medium text-foreground/60 hover:text-foreground focus-visible:ring-2 focus-visible:outline-none"
+          >
+            Tümünü incele →
+          </Link>
+        </div>
         <div className="mt-4">
           <ProjectsGrid />
         </div>

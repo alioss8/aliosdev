@@ -3,6 +3,7 @@
 import { Mail } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/icons/BrandIcons";
 import { useScore } from "@/components/providers/ScoreProvider";
+import { ContactForm } from "@/components/sections/ContactForm";
 
 const links = [
   {
@@ -48,6 +49,7 @@ export function ContactSection() {
           </li>
         ))}
       </ul>
+      <ContactForm />
     </section>
   );
 }
