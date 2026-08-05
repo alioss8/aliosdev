@@ -3,7 +3,7 @@ import { getAllPosts } from "@/lib/blog";
 import { PostCard } from "@/components/blog/PostCard";
 
 export const metadata: Metadata = {
-  title: "Blog — Ali Osman İlik",
+  title: "Blog",
   description: "Frontend geliştirme üzerine yazılar.",
 };
 

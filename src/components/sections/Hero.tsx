@@ -17,13 +17,13 @@ export function Hero() {
       <div className="mt-2 flex flex-wrap gap-3">
         <Link
           href="#projects"
-          className="rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-colors hover:opacity-90"
+          className="focus-visible:ring-foreground/40 rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-colors hover:opacity-90 focus-visible:ring-2 focus-visible:outline-none"
         >
           Projelerimi Gör
         </Link>
         <Link
           href="#contact"
-          className="rounded-full border border-black/10 px-5 py-2.5 text-sm font-medium transition-colors hover:bg-black/4 dark:border-white/15 dark:hover:bg-white/8"
+          className="focus-visible:ring-foreground/40 rounded-full border border-black/10 px-5 py-2.5 text-sm font-medium transition-colors hover:bg-black/4 focus-visible:ring-2 focus-visible:outline-none dark:border-white/15 dark:hover:bg-white/8"
         >
           İletişime Geç
         </Link>

@@ -25,7 +25,7 @@ export function ProjectCard({ project }: { project: Project }) {
             href={project.liveUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1.5 hover:text-foreground/70"
+            className="focus-visible:ring-foreground/40 flex items-center gap-1.5 rounded-sm hover:text-foreground/70 focus-visible:ring-2 focus-visible:outline-none"
           >
             <ExternalLink size={16} />
             Canlı Site
@@ -36,7 +36,7 @@ export function ProjectCard({ project }: { project: Project }) {
             href={project.repoUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1.5 hover:text-foreground/70"
+            className="focus-visible:ring-foreground/40 flex items-center gap-1.5 rounded-sm hover:text-foreground/70 focus-visible:ring-2 focus-visible:outline-none"
           >
             <GithubIcon className="h-4 w-4" />
             Kod

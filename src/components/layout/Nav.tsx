@@ -14,7 +14,10 @@ export function Nav() {
   return (
     <header className="sticky top-0 z-50 border-b border-black/10 bg-background/80 backdrop-blur dark:border-white/10">
       <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-4 px-6 py-4">
-        <Link href="/" className="font-semibold tracking-tight">
+        <Link
+          href="/"
+          className="focus-visible:ring-foreground/40 rounded-sm font-semibold tracking-tight focus-visible:ring-2 focus-visible:outline-none"
+        >
           Ali Osman İlik
         </Link>
         <nav className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
@@ -22,7 +25,7 @@ export function Nav() {
             <Link
               key={link.href}
               href={link.href}
-              className="text-foreground/70 transition-colors hover:text-foreground"
+              className="focus-visible:ring-foreground/40 rounded-sm text-foreground/70 transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:outline-none"
             >
               {link.label}
             </Link>

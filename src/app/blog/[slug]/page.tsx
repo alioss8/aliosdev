@@ -17,7 +17,7 @@ export async function generateMetadata({
     const { slug } = await params;
     const post = getPostBySlug(slug);
     return {
-      title: `${post.title} — Ali Osman İlik`,
+      title: post.title,
       description: post.summary,
     };
   } catch {

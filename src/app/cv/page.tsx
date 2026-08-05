@@ -6,7 +6,7 @@ import { languages } from "@/data/languages";
 import { TimelineItem } from "@/components/ui/TimelineItem";
 
 export const metadata: Metadata = {
-  title: "CV — Ali Osman İlik",
+  title: "CV",
   description: "Ali Osman İlik'in deneyim, eğitim ve yetkinlik özgeçmişi.",
 };
 

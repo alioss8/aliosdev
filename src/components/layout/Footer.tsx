@@ -22,7 +22,7 @@ export function Footer() {
               key={label}
               href={href}
               aria-label={label}
-              className="transition-colors hover:text-foreground"
+              className="focus-visible:ring-foreground/40 rounded-full transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:outline-none"
               target={href.startsWith("http") ? "_blank" : undefined}
               rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
             >

@@ -4,6 +4,7 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { Nav } from "@/components/layout/Nav";
 import { Footer } from "@/components/layout/Footer";
+import { siteName, siteUrl } from "@/lib/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -16,8 +17,28 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Ali Osman İlik",
-  description: "Ali Osman İlik'in kişisel portfolyo sitesi.",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: `${siteName} — Frontend Developer`,
+    template: `%s — ${siteName}`,
+  },
+  description:
+    "React.js, Next.js ve TypeScript ile responsive ve ticari web uygulamaları geliştiren Frontend Developer Ali Osman İlik'in kişisel portfolyo sitesi.",
+  openGraph: {
+    title: `${siteName} — Frontend Developer`,
+    description:
+      "React.js, Next.js ve TypeScript ile responsive ve ticari web uygulamaları geliştiren Frontend Developer.",
+    url: siteUrl,
+    siteName,
+    locale: "tr_TR",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${siteName} — Frontend Developer`,
+    description:
+      "React.js, Next.js ve TypeScript ile responsive ve ticari web uygulamaları geliştiren Frontend Developer.",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

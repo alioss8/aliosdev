@@ -13,7 +13,7 @@ export function PostCard({ post }: { post: PostMeta }) {
   return (
     <Link
       href={`/blog/${post.slug}`}
-      className="flex flex-col gap-2 rounded-2xl border border-black/10 p-6 transition-colors hover:bg-black/2 dark:border-white/15 dark:hover:bg-white/3"
+      className="focus-visible:ring-foreground/40 flex flex-col gap-2 rounded-2xl border border-black/10 p-6 transition-colors hover:bg-black/2 focus-visible:ring-2 focus-visible:outline-none dark:border-white/15 dark:hover:bg-white/3"
     >
       <time className="text-sm text-foreground/50">
         {formatDate(post.date)}

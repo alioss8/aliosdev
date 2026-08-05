@@ -73,7 +73,7 @@ content/blog/        *.mdx blog yazıları (frontmatter: title, date, summary, t
 - [x] M3 — Projeler
 - [x] M4 — CV / Deneyim
 - [x] M5 — Blog (MDX)
-- [ ] M6 — İletişim + cila + deploy
+- [x] M6 — İletişim + cila + deploy
 
 ## Agent İş Akışı Kuralları
 
