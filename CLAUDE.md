@@ -35,6 +35,8 @@ content/blog/        *.mdx blog yazıları (frontmatter: title, date, summary, t
 - **Yeni proje** → `src/data/projects.ts` içindeki diziye bir obje ekle (`slug, title, description, tags, repoUrl, liveUrl, image, featured`).
 - **Yeni yetenek/skill** → `src/data/skills.ts` içine `{ name, category, icon }` ekle.
 - **Yeni CV/deneyim kaydı** → `src/data/experience.ts` veya `education.ts` içine `{ role, org, start, end, bullets[] }` ekle.
+- **Yeni bootcamp/hackathon kaydı** → `src/data/programs.ts` içine `{ type: "Bootcamp" | "Hackathon", title, description }` ekle.
+- **Yeni dil kaydı** → `src/data/languages.ts` içine `{ name, level }` ekle.
 - **Yeni blog yazısı** → `content/blog/` altına yeni bir `.mdx` dosyası ekle, frontmatter'da `title, date, summary, tags` olsun.
 - CMS veya veritabanı yok — her şey repo içinde, git ile versiyonlanıyor.
 
@@ -68,7 +70,7 @@ content/blog/        *.mdx blog yazıları (frontmatter: title, date, summary, t
 - [x] M1 — Scaffold + layout + nav/theme
 - [x] M2 — Hakkımda + Yetenekler
 - [x] M3 — Projeler
-- [ ] M4 — CV / Deneyim
+- [x] M4 — CV / Deneyim
 - [ ] M5 — Blog (MDX)
 - [ ] M6 — İletişim + cila + deploy
 
