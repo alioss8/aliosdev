@@ -12,7 +12,8 @@ export function Hero() {
       </p>
       <p className="max-w-xl text-lg text-foreground/70">
         React.js, Next.js ve TypeScript ile responsive ve ticari web
-        uygulamaları geliştiriyorum.
+        uygulamaları geliştiriyorum — geliştirdiğim ürünler demo olarak değil,
+        canlı ortamda gerçek kullanıcılarla buluşuyor.
       </p>
       <div className="mt-2 flex flex-wrap gap-3">
         <Link
