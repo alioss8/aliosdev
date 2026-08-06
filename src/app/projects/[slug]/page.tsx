@@ -19,10 +19,22 @@ export async function generateMetadata({
   const project = projects.find((p) => p.slug === slug);
   if (!project) return {};
 
+  const ogImage = `/api/og/project/${project.slug}`;
+
   return {
     title: project.title,
     description: project.description,
-    openGraph: { images: [`/api/og/project/${project.slug}`] },
+    openGraph: {
+      title: project.title,
+      description: project.description,
+      images: [ogImage],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: project.title,
+      description: project.description,
+      images: [ogImage],
+    },
   };
 }
 

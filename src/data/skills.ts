@@ -1,4 +1,9 @@
-export type SkillCategory = "Diller" | "Framework & Kütüphaneler" | "Araçlar";
+export type SkillCategory =
+  | "Diller"
+  | "Frontend"
+  | "Backend & Veri"
+  | "Platform"
+  | "Araçlar";
 
 export interface Skill {
   name: string;
@@ -6,19 +11,37 @@ export interface Skill {
 }
 
 export const skills: Skill[] = [
-  { name: "JavaScript", category: "Diller" },
   { name: "TypeScript", category: "Diller" },
+  { name: "JavaScript", category: "Diller" },
   { name: "HTML", category: "Diller" },
   { name: "CSS", category: "Diller" },
-  { name: "React.js", category: "Framework & Kütüphaneler" },
-  { name: "Next.js", category: "Framework & Kütüphaneler" },
-  { name: "Tailwind CSS", category: "Framework & Kütüphaneler" },
-  { name: "Redux Toolkit", category: "Framework & Kütüphaneler" },
+  { name: "SQL", category: "Diller" },
+
+  { name: "React", category: "Frontend" },
+  { name: "Next.js (App Router)", category: "Frontend" },
+  { name: "Tailwind CSS", category: "Frontend" },
+  { name: "Redux Toolkit", category: "Frontend" },
+  { name: "next-intl", category: "Frontend" },
+
+  { name: "Node.js", category: "Backend & Veri" },
+  { name: "Prisma", category: "Backend & Veri" },
+  { name: "PostgreSQL", category: "Backend & Veri" },
+  { name: "REST API", category: "Backend & Veri" },
+
+  { name: "Chrome Extension (MV3)", category: "Platform" },
+  { name: "PWA / Service Worker", category: "Platform" },
+  { name: "Web Push", category: "Platform" },
+
   { name: "Git / GitHub", category: "Araçlar" },
+  { name: "GitHub Actions", category: "Araçlar" },
+  { name: "Vercel", category: "Araçlar" },
+  { name: "Neon", category: "Araçlar" },
 ];
 
 export const skillCategories: SkillCategory[] = [
   "Diller",
-  "Framework & Kütüphaneler",
+  "Frontend",
+  "Backend & Veri",
+  "Platform",
   "Araçlar",
 ];

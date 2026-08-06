@@ -19,10 +19,21 @@ export async function generateMetadata({
   try {
     const { slug } = await params;
     const post = getPostBySlug(slug);
+    const ogImage = `/api/og/blog/${post.slug}`;
     return {
       title: post.title,
       description: post.summary,
-      openGraph: { images: [`/api/og/blog/${post.slug}`] },
+      openGraph: {
+        title: post.title,
+        description: post.summary,
+        images: [ogImage],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: post.title,
+        description: post.summary,
+        images: [ogImage],
+      },
     };
   } catch {
     return {};

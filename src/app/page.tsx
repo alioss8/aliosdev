@@ -4,6 +4,7 @@ import { About } from "@/components/sections/About";
 import { SkillsGrid } from "@/components/sections/SkillsGrid";
 import { ProjectsGrid } from "@/components/sections/ProjectsGrid";
 import { ContactSection } from "@/components/sections/ContactSection";
+import { RecentPosts } from "@/components/sections/RecentPosts";
 import { ViewTrigger } from "@/components/gamification/ViewTrigger";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { siteName, siteUrl } from "@/lib/site";
@@ -54,9 +55,11 @@ export default function Home() {
           </Link>
         </div>
         <div className="mt-4">
-          <ProjectsGrid />
+          <ProjectsGrid featuredOnly />
         </div>
       </section>
+
+      <RecentPosts />
 
       <ContactSection />
     </div>

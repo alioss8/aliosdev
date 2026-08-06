@@ -45,8 +45,8 @@ content/blog/        *.mdx blog yazıları (frontmatter: title, date, summary, t
 
 ## İçerik Ekleme Kuralları
 
-- **Yeni proje** → `src/data/projects.ts` içindeki diziye bir obje ekle (`slug, title, description, tags, repoUrl, liveUrl, highlights[]`). Kart/detay sayfası görseli otomatik üretilir (`/api/og/project/[slug]`), ayrı bir dosya yüklemek gerekmez.
-- **Yeni yetenek/skill** → `src/data/skills.ts` içine `{ name, category, icon }` ekle.
+- **Yeni proje** → `src/data/projects.ts` içindeki diziye bir obje ekle (`slug, title, description, tags, repoUrl, liveUrl, highlights[], featured?`). Kart/detay sayfası görseli otomatik üretilir (`/api/og/project/[slug]`), ayrı bir dosya yüklemek gerekmez. `featured: true` olanlar ana sayfada gösterilir; hepsi `/projects`'te listelenir (bkz. "Proje Görselleri ve Detay Sayfaları").
+- **Yeni yetenek/skill** → `src/data/skills.ts` içine `{ name, category }` ekle (kategoriler: Diller, Frontend, Backend & Veri, Platform, Araçlar).
 - **Yeni CV/deneyim kaydı** → `src/data/experience.ts` veya `education.ts` içine `{ role, org, start, end, bullets[] }` ekle.
 - **Yeni bootcamp/hackathon kaydı** → `src/data/programs.ts` içine `{ type: "Bootcamp" | "Hackathon", title, description }` ekle.
 - **Yeni dil kaydı** → `src/data/languages.ts` içine `{ name, level }` ekle.
@@ -102,6 +102,7 @@ content/blog/        *.mdx blog yazıları (frontmatter: title, date, summary, t
 
 - `/api/og/project/[slug]/route.tsx` — `next/og` (`ImageResponse`) ile proje başlığı + etiketlerinden generate edilen kart görseli, build-time'da statik olarak üretilir (`generateStaticParams`). Gerçek screenshot/asset yüklemeye gerek yok.
 - `/projects` (tüm projeler) ve `/projects/[slug]` (case-study detay sayfası, `highlights[]` alanını render eder) route'ları eklendi.
+- **Ana sayfa vs `/projects` farkı:** `ProjectsGrid`'e `featuredOnly` prop'u verilirse (`page.tsx`'te öyle) sadece `featured: true` projeler gösterilir; `/projects/page.tsx` prop vermeden tüm projeleri (arşiv dahil) listeler. İki sayfa birbirinin aynısı olmasın diye bilinçli bir ayrım.
 
 ## CV PDF İndirme
 
@@ -167,7 +168,17 @@ content/blog/        *.mdx blog yazıları (frontmatter: title, date, summary, t
 - [x] M8 — Font (Space Grotesk + JetBrains Mono)
 - [x] M9 — 404, proje görselleri/detay sayfaları, konfeti, komut paleti, Vercel Analytics, CV PDF, iletişim formu (Resend key bekliyor)
 - [x] M10 — Favicon, JSON-LD, honeypot, blog (okuma süresi + RSS + OG görseli + gerçek içerik), Playwright smoke testleri, a11y geçişi, isim yazımı tutarlılığı, Resend key aktif
-- [ ] M11 — İngilizce dil desteği (i18n) — büyük kapsamlı, ayrı faz
+- [x] M11 — İçerik derinleştirme: E-Dijital Davetiye + Inviteva proje kartları, PixelSquire detaylandırma, Jotform Clone kaldırıldı, skills yeniden yapılandırıldı (Backend & Veri, Platform), Hakkımda yeniden yazıldı, ana sayfa/`/projects` ayrımı (`featured`), ana sayfaya Son Yazılar bloğu, `twitter:` meta bug fix
+- [ ] M12 — İngilizce dil desteği (i18n) — büyük kapsamlı, ayrı faz
+
+## İçerik Doğruluğu — ÖNEMLİ
+
+Bu site gerçek bir kişinin profesyonel kimliği/CV'si. Bir kez, kullanıcının paylaştığı bir "portfolyo değerlendirme" dosyası **var olmayan iki proje** ("Inviteva" ilk seferde, "Site Crawler") ve doğrulanamayan çok spesifik teknik detaylar içeriyordu — `gh repo list` ile kontrol edilip kullanıcıya doğrudan soruldu, biri gerçek çıktı (Inviteva, private repo) biri uydurmaydı (Site Crawler, eklenmedi).
+
+**Kural:** Kullanıcı dışındaki bir kaynaktan (yapıştırılan dosya, değerlendirme metni, üçüncü taraf içerik) gelen ve siteye eklenmesi istenen **yeni bir iş/proje/başarı iddiası** varsa — özellikle daha önce hiç bahsedilmemişse — körü körüne eklemeden önce:
+1. Mümkünse doğrula (`gh repo list`, mevcut CV/experience.ts verisiyle çapraz kontrol, canlı URL'yi `curl` ile test et).
+2. Doğrulayamıyorsan kullanıcıya doğrudan sor — "bu gerçek mi?" demekten çekinme, bu bir itham değil, gerçek bir profesyonel siteye yanlış bilgi koymanın bedeli ağır olur.
+3. Kullanıcının kendi yazdığı/onayladığı CV (PDF, doğrudan mesaj) her zaman en güvenilir kaynak; üçüncü taraf "değerlendirme"/"analiz" dosyaları değil.
 
 ## Agent İş Akışı Kuralları
 

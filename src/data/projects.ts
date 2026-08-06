@@ -6,20 +6,60 @@ export interface Project {
   repoUrl?: string;
   liveUrl?: string;
   highlights: string[];
+  /** Ana sayfada gösterilecek öne çıkan projeler — false/undefined olanlar sadece /projects'te listelenir. */
+  featured?: boolean;
 }
 
 export const projects: Project[] = [
   {
+    slug: "e-dijital-davetiye",
+    title: "E-Dijital Davetiye",
+    description:
+      "Gerçek kullanıcıları olan, canlıda çalışan ticari bir dijital davetiye platformu.",
+    tags: ["Next.js", "TypeScript", "REST API", "i18n", "SEO"],
+    liveUrl: "https://edijitaldavetiye.com",
+    featured: true,
+    highlights: [
+      "Kullanıcıların şablon, renk, font ve görselleri gerçek zamanlı değiştirebildiği editörün frontend'ini geliştiriyorum.",
+      "RSVP bloğunu sıfırdan yazdım: üç durumlu katılım kartları (katılıyor / beklemede / katılmıyor), accent renginden türeyen tema sistemi, sonsuz kaydırmalı anı defteri.",
+      "5 dilli (tr/en/de/fr/ru) lokalizasyon altyapısını kurdum ve sabit metinleri çeviri anahtarlarına taşıdım.",
+    ],
+  },
+  {
+    slug: "inviteva",
+    title: "Inviteva",
+    description: "Uluslararası pazara yönelik, kendi kurduğum dijital davetiye platformu.",
+    tags: ["Next.js 15", "TypeScript", "next-intl", "GitHub Actions"],
+    liveUrl: "https://inviteva.com",
+    featured: true,
+    highlights: [
+      "Next.js 15 App Router üzerine kurdum; next-intl v4 ile 6 dilli (en/tr/es/fr/de/it) i18n mimarisi ve namespace bazlı çeviri dosyası bölümlemesi.",
+      "İstemciye seçici mesaj gönderimi ile gereksiz çeviri verisinin client bundle'a taşınmasını engelledim.",
+      "`next/og` ile dinamik OG görselleri ve çeviri anahtarı kaymasını (translation key drift) yakalayan bir GitHub Actions CI hattı kurdum.",
+    ],
+  },
+  {
     slug: "pixelsquire",
     title: "PixelSquire",
     description:
-      "Kullanıcıları günlük hedeflerine yönlendiren, tarayıcı eklentisi ve PWA'dan oluşan bir motivasyon uygulaması — halen geliştirme aşamasında.",
-    tags: ["TypeScript", "Next.js", "Chrome Extension", "PWA"],
+      "Chrome eklentisi, PWA ve ortak bir Next.js API'sinden oluşan alışkanlık takip sistemi.",
+    tags: [
+      "TypeScript",
+      "Next.js",
+      "Chrome MV3",
+      "PWA",
+      "Web Push",
+      "Prisma",
+      "PostgreSQL",
+      "Gemini API",
+    ],
     repoUrl: "https://github.com/alioss8/pixelsquire",
+    featured: true,
     highlights: [
-      "Chrome eklentisi (Manifest V3) + mobil/masaüstü PWA + ortak bir backend API'den oluşan çok parçalı bir mimari.",
-      "Push notification'larla günlük 'streak' (seri) takibi yapan bir alışkanlık/motivasyon asistanı — tarayıcıda beliren bir maskotla.",
-      "Sıfır maliyetli altyapı hedefiyle tasarlandı: Vercel hobby tier, Neon ücretsiz PostgreSQL, opsiyonel Gemini API entegrasyonu.",
+      "Anonim başlangıç + Google OAuth ve iki tarafı birleştiren hesap merge akışı.",
+      "Saat dilimine duyarlı gece özeti cron'u ve web push bildirimleri.",
+      "Doğal dil komutlarını intent'e çeviren bir komut çubuğu (Gemini API).",
+      "Tamamı ücretsiz katmanda çalışacak şekilde tasarlandı: Vercel + Neon PostgreSQL.",
     ],
   },
   {
@@ -29,6 +69,7 @@ export const projects: Project[] = [
       "Psikolog Ebru İlbasmış için geliştirdiğim ve yayına aldığım kurumsal web sitesi. Not: Ticari/müşteri projesi olduğu için kaynak kodu private repoda.",
     tags: ["Next.js", "TypeScript", "Tailwind CSS"],
     liveUrl: "https://ebruilbasmis.com",
+    featured: true,
     highlights: [
       "Bahçeşehir, Halkalı ve Başakşehir'deki hizmet bölgelerini, terapi yaklaşımlarını ve iletişim bilgilerini tanıtan kurumsal bir site.",
       "Next.js ve TypeScript ile geliştirildi, Tailwind CSS ile responsive tasarım uygulandı.",
@@ -47,20 +88,6 @@ export const projects: Project[] = [
       "HTML, CSS, JavaScript ve React odaklı 30 saatlik yoğun bootcamp programının mezuniyet projesi.",
       "Techcareer.net'in modern web prensipleriyle statik bir klonu geliştirildi.",
       "Responsive tasarım, component yapısı ve teknik sunum konularında pratik kazanıldı.",
-    ],
-  },
-  {
-    slug: "jotform-clone",
-    title: "Jotform Clone",
-    description:
-      "Jotform staj başvurusu kapsamında geliştirdiğim, Jotform'un ana sayfasının React ile birebir klonu.",
-    tags: ["React.js", "CSS", "Bootstrap"],
-    repoUrl: "https://github.com/alioss8/Jotform-Clone",
-    liveUrl: "https://jotform-clone.vercel.app",
-    highlights: [
-      "Jotform'un ana sayfasını React, CSS ve Bootstrap ile bileşen bazlı bir yapıda yeniden oluşturdum.",
-      "Header, footer ve diğer bölümler tekrar kullanılabilir component'ler olarak tasarlandı.",
-      "Mobil, tablet ve masaüstünde sorunsuz çalışan responsive bir arayüz hedeflendi.",
     ],
   },
   {
