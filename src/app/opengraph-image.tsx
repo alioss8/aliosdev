@@ -20,7 +20,7 @@ export default function OpengraphImage() {
         }}
       >
         <div style={{ fontSize: 64, fontWeight: 600, letterSpacing: -1 }}>
-          Ali Osman İlik
+          Ali Osman Ilık
         </div>
         <div style={{ fontSize: 32, marginTop: 16, color: "#a1a1a1" }}>
           Frontend Developer

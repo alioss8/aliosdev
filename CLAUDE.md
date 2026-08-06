@@ -1,10 +1,12 @@
 @AGENTS.md
 
-# Ali Osman İlik — Portfolyo Sitesi
+# Ali Osman Ilık — Portfolyo Sitesi
 
 ## Proje Özeti
 
 Kişisel portfolyo sitesi. İki amacı var: (1) yayınlanabilir bir portfolyo sitesi ortaya çıkarmak, (2) Claude Code ile agent/context kullanımını iyi bir iş akışıyla (küçük milestone'lar, kalıcı context, TodoWrite) pratik etmek.
+
+**İsim yazımı:** Sahibinin adı sitede her yerde **"Ali Osman Ilık"** (büyük noktasız I, küçük noktasız ı) olarak yazılmalı — "İlik" ya da başka bir varyasyon değil. Tek kaynak `src/lib/site.ts`'teki `siteName` — yeni bir yerde ismi göstermen gerekirse hardcode etmek yerine oradan import et.
 
 ## Tech Stack
 
@@ -70,6 +72,7 @@ content/blog/        *.mdx blog yazıları (frontmatter: title, date, summary, t
 - `npm run build` — production build
 - `npm run lint` — ESLint
 - `npx tsc --noEmit` — tip kontrolü
+- `npm run test:e2e` — Playwright smoke testleri (build + start otomatik)
 
 ## Oyunlaştırma (Puan Sistemi)
 
@@ -113,8 +116,38 @@ content/blog/        *.mdx blog yazıları (frontmatter: title, date, summary, t
 
 - `src/components/sections/ContactForm.tsx` (client, fetch ile `/api/contact`'a POST) + `src/app/api/contact/route.ts` (server, `resend` paketi).
 - **`RESEND_API_KEY` ortam değişkeni olmadan form 503 döner** ve kullanıcıya "form şu an devre dışı" mesajı gösterilir — mailto/GitHub/LinkedIn linkleri her zaman çalışır durumda kalır.
-- Kurulum: resend.com'da ücretsiz hesap → API key al → local'de `.env.local` (`.env.example`'ı kopyala), Vercel'de proje ayarlarına aynı key'i ekle.
+- Key `.env.local`'de (gitignore'lu, gerçek değer içerir) — Vercel'e de proje ayarlarından aynı key eklenmeli ki production'da da çalışsın.
 - Gönderen adres şu an Resend'in sandbox adresi (`onboarding@resend.dev`) — özel domain doğrulanırsa `route.ts`'teki `from` alanı güncellenmeli.
+- **Honeypot spam koruması:** görünmez `website` alanı — bir bot onu doldurursa route sessizce `{ ok: true }` döner, e-posta gönderilmez (bkz. `route.ts`).
+- **⚠️ Güvenlik notu:** `.env.example` SADECE placeholder içermeli, asla gerçek key içermemeli — public repoya gidiyor. Gerçek key'ler yalnızca `.env.local`'de olmalı. Bir kere gerçek key yanlışlıkla `.env.example`'a yazılmıştı, commit edilmeden yakalanıp düzeltildi — bu dosyayı elle düzenlerken dikkatli ol.
+
+## Favicon / App Icon
+
+- `src/app/icon.tsx` (32×32) ve `src/app/apple-icon.tsx` (180×180) — `next/og` `ImageResponse` ile generate edilen "A" / "Aİ" monogram, marka gradyanıyla uyumlu. Varsayılan Next.js favicon'u ve kullanılmayan örnek SVG'ler (`public/*.svg`) kaldırıldı.
+
+## SEO: JSON-LD Structured Data
+
+- `src/components/seo/JsonLd.tsx` — basit bir `<script type="application/ld+json">` wrapper'ı.
+- Ana sayfada `Person` şeması (`src/app/page.tsx`), her blog yazısında `BlogPosting` şeması (`src/app/blog/[slug]/page.tsx`) render ediliyor.
+
+## Blog Ek Özellikleri
+
+- **Okuma süresi:** `src/lib/blog.ts`'teki `calculateReadingTime()` — kelime sayısı / 200 wpm, `PostMeta.readingTime` alanında.
+- **RSS feed:** `src/app/blog/feed.xml/route.ts` — `getAllPosts()`'tan RSS 2.0 XML üretir, `/blog` sayfasında link var.
+- **Yazı başına OG görseli:** `/api/og/blog/[slug]/route.tsx` (proje görselleriyle aynı pattern) — `generateMetadata`'da `openGraph.images`'e bağlı.
+
+## Erişilebilirlik
+
+- Skip-link (`#main-content`'e atlayan, sadece focus'ta görünen link) kök layout'ta.
+- Form alanlarında `placeholder` yanında gerçek (`sr-only`) `<label>`'lar var — sadece placeholder'a güvenmiyoruz.
+- `ScoreBadge` popover'ı `role="region"` + `aria-label` ile işaretli; `CommandPalette` zaten `role="dialog"` + `aria-modal`.
+- Tüm interaktif elemanlarda `focus-visible` ring'i var (bkz. Stil Kuralları).
+
+## E2E Testler (Playwright)
+
+- `e2e/smoke.spec.ts` — ana sayfa, navigasyon (CV/Blog/Projeler), 404, tema değiştirme, komut paleti, iletişim formu gönderimi için temel smoke testler.
+- `npm run test:e2e` çalıştırır — `playwright.config.ts`'teki `webServer` otomatik `npm run build && npm run start` yapıp sunucuyu ayağa kaldırıyor.
+- Not: komut paleti testi klavye kısayolu (Ctrl+K) yerine görünür ⌘K butonuna tıklıyor — bazı tarayıcılarda Ctrl+K adres çubuğuyla çakışabiliyor, buton her zaman güvenilir.
 
 ## Deploy Notları
 
@@ -133,7 +166,8 @@ content/blog/        *.mdx blog yazıları (frontmatter: title, date, summary, t
 - [x] M7 — Oyunlaştırma (100 puan) + yıldız arka planı
 - [x] M8 — Font (Space Grotesk + JetBrains Mono)
 - [x] M9 — 404, proje görselleri/detay sayfaları, konfeti, komut paleti, Vercel Analytics, CV PDF, iletişim formu (Resend key bekliyor)
-- [ ] M10 — İngilizce dil desteği (i18n) — büyük kapsamlı, ayrı faz
+- [x] M10 — Favicon, JSON-LD, honeypot, blog (okuma süresi + RSS + OG görseli + gerçek içerik), Playwright smoke testleri, a11y geçişi, isim yazımı tutarlılığı, Resend key aktif
+- [ ] M11 — İngilizce dil desteği (i18n) — büyük kapsamlı, ayrı faz
 
 ## Agent İş Akışı Kuralları
 

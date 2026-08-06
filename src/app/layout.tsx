@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     template: `%s — ${siteName}`,
   },
   description:
-    "React.js, Next.js ve TypeScript ile responsive ve ticari web uygulamaları geliştiren Frontend Developer Ali Osman İlik'in kişisel portfolyo sitesi.",
+    "React.js, Next.js ve TypeScript ile responsive ve ticari web uygulamaları geliştiren Frontend Developer Ali Osman Ilık'ın kişisel portfolyo sitesi.",
   openGraph: {
     title: `${siteName} — Frontend Developer`,
     description:
@@ -58,11 +58,19 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-background text-foreground">
+        <a
+          href="#main-content"
+          className="focus:ring-foreground/40 sr-only rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-100 focus:ring-2"
+        >
+          İçeriğe geç
+        </a>
         <Starfield />
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <ScoreProvider>
             <Nav />
-            <main className="flex-1">{children}</main>
+            <main id="main-content" className="flex-1">
+              {children}
+            </main>
             <ViewTrigger achievementId="footer">
               <Footer />
             </ViewTrigger>

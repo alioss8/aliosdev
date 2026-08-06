@@ -5,7 +5,7 @@ export function Hero() {
     <section className="flex flex-col gap-4">
       <p className="text-sm font-medium text-foreground/60">Merhaba, ben</p>
       <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
-        Ali Osman İlik
+        Ali Osman Ilık
       </h1>
       <p className="text-lg font-medium text-foreground/80">
         Frontend Developer

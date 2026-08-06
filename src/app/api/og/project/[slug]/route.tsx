@@ -30,7 +30,7 @@ export async function GET(
         }}
       >
         <div style={{ fontSize: 22, color: "#a1a1a1", display: "flex" }}>
-          Ali Osman İlik — Proje
+          Ali Osman Ilık — Proje
         </div>
         <div
           style={{

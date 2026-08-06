@@ -6,10 +6,11 @@ import { languages } from "@/data/languages";
 import { TimelineItem } from "@/components/ui/TimelineItem";
 import { AchievementOnMount } from "@/components/gamification/AchievementOnMount";
 import { PrintButton } from "@/components/ui/PrintButton";
+import { siteName } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "CV",
-  description: "Ali Osman İlik'in deneyim, eğitim ve yetkinlik özgeçmişi.",
+  description: "Ali Osman Ilık'ın deneyim, eğitim ve yetkinlik özgeçmişi.",
 };
 
 export default function CvPage() {
@@ -19,9 +20,7 @@ export default function CvPage() {
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h1 className="text-3xl font-semibold tracking-tight">CV</h1>
-          <p className="mt-2 text-foreground/60">
-            Ali Osman İlik — Frontend Developer
-          </p>
+          <p className="mt-2 text-foreground/60">{siteName} — Frontend Developer</p>
         </div>
         <PrintButton label="PDF olarak indir" />
       </div>

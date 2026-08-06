@@ -19,7 +19,7 @@ export function Nav() {
           href="/"
           className="focus-visible:ring-foreground/40 rounded-sm font-semibold tracking-tight focus-visible:ring-2 focus-visible:outline-none"
         >
-          Ali Osman İlik
+          Ali Osman Ilık
         </Link>
         <nav className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
           {links.map((link) => (

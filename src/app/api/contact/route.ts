@@ -11,7 +11,13 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Geçersiz istek." }, { status: 400 });
   }
 
-  const { name, email, message } = body as Record<string, unknown>;
+  const { name, email, message, website } = body as Record<string, unknown>;
+
+  // Honeypot: gerçek kullanıcılar bu alanı görmez/doldurmaz, botlar genelde doldurur.
+  // Spam'i sessizce yut — bota "başarılı" gibi görünsün ki tekrar denemesin.
+  if (typeof website === "string" && website.trim()) {
+    return NextResponse.json({ ok: true });
+  }
 
   if (
     typeof name !== "string" ||

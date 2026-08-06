@@ -4,6 +4,8 @@ import { MDXRemote } from "next-mdx-remote/rsc";
 import { getAllSlugs, getPostBySlug } from "@/lib/blog";
 import { mdxComponents } from "@/components/blog/MDXComponents";
 import { AchievementOnMount } from "@/components/gamification/AchievementOnMount";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { siteName, siteUrl } from "@/lib/site";
 
 export function generateStaticParams() {
   return getAllSlugs().map((slug) => ({ slug }));
@@ -20,6 +22,7 @@ export async function generateMetadata({
     return {
       title: post.title,
       description: post.summary,
+      openGraph: { images: [`/api/og/blog/${post.slug}`] },
     };
   } catch {
     return {};
@@ -47,12 +50,25 @@ export default async function BlogPostPage({
     notFound();
   }
 
+  const blogPostingJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.summary,
+    datePublished: post.date,
+    url: `${siteUrl}/blog/${post.slug}`,
+    author: { "@type": "Person", name: siteName },
+  };
+
   return (
     <article className="mx-auto max-w-3xl px-6 py-24">
+      <JsonLd data={blogPostingJsonLd} />
       <AchievementOnMount id="blog-post" />
-      <time className="text-sm text-foreground/50">
-        {formatDate(post.date)}
-      </time>
+      <div className="flex items-center gap-2 text-sm text-foreground/50">
+        <time>{formatDate(post.date)}</time>
+        <span aria-hidden="true">·</span>
+        <span>{post.readingTime} dk okuma</span>
+      </div>
       <h1 className="mt-2 text-3xl font-semibold tracking-tight">
         {post.title}
       </h1>

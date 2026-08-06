@@ -3,7 +3,7 @@ import { ProjectsGrid } from "@/components/sections/ProjectsGrid";
 
 export const metadata: Metadata = {
   title: "Projeler",
-  description: "Ali Osman İlik'in geliştirdiği projeler.",
+  description: "Ali Osman Ilık'ın geliştirdiği projeler.",
 };
 
 export default function ProjectsPage() {

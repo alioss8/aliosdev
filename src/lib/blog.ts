@@ -3,6 +3,7 @@ import path from "path";
 import matter from "gray-matter";
 
 const BLOG_DIR = path.join(process.cwd(), "content/blog");
+const WORDS_PER_MINUTE = 200;
 
 export interface PostMeta {
   slug: string;
@@ -10,10 +11,16 @@ export interface PostMeta {
   date: string;
   summary: string;
   tags: string[];
+  readingTime: number;
 }
 
 export interface Post extends PostMeta {
   content: string;
+}
+
+function calculateReadingTime(content: string): number {
+  const wordCount = content.trim().split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(wordCount / WORDS_PER_MINUTE));
 }
 
 function readPostFile(filename: string): Post {
@@ -27,6 +34,7 @@ function readPostFile(filename: string): Post {
     date: data.date as string,
     summary: data.summary as string,
     tags: (data.tags as string[]) ?? [],
+    readingTime: calculateReadingTime(content),
     content,
   };
 }

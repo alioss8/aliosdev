@@ -24,6 +24,8 @@ export function ContactForm() {
       email: (form.elements.namedItem("email") as HTMLInputElement).value,
       message: (form.elements.namedItem("message") as HTMLTextAreaElement)
         .value,
+      // Honeypot: botlar genelde tüm alanları doldurur, gerçek kullanıcı bu alanı hiç görmez.
+      website: (form.elements.namedItem("website") as HTMLInputElement).value,
     };
 
     try {
@@ -60,25 +62,47 @@ export function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="mt-8 flex max-w-md flex-col gap-3"
+      className="relative mt-8 flex max-w-md flex-col gap-3"
     >
       <p className="text-sm font-medium text-foreground/60">
         ya da doğrudan buradan yaz
       </p>
+      <div className="absolute left-[-9999px]" aria-hidden="true">
+        <label htmlFor="website">Website</label>
+        <input
+          id="website"
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+        />
+      </div>
+      <label htmlFor="contact-name" className="sr-only">
+        Adın
+      </label>
       <input
+        id="contact-name"
         name="name"
         required
         placeholder="Adın"
         className={fieldClassName}
       />
+      <label htmlFor="contact-email" className="sr-only">
+        E-posta adresin
+      </label>
       <input
+        id="contact-email"
         name="email"
         type="email"
         required
         placeholder="E-posta adresin"
         className={fieldClassName}
       />
+      <label htmlFor="contact-message" className="sr-only">
+        Mesajın
+      </label>
       <textarea
+        id="contact-message"
         name="message"
         required
         rows={4}

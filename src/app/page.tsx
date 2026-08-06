@@ -5,10 +5,27 @@ import { SkillsGrid } from "@/components/sections/SkillsGrid";
 import { ProjectsGrid } from "@/components/sections/ProjectsGrid";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { ViewTrigger } from "@/components/gamification/ViewTrigger";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { siteName, siteUrl } from "@/lib/site";
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: siteName,
+  jobTitle: "Frontend Developer",
+  url: siteUrl,
+  email: "mailto:aliosmanilik8@gmail.com",
+  knowsAbout: ["React.js", "Next.js", "TypeScript", "Tailwind CSS"],
+  sameAs: [
+    "https://github.com/alioss8",
+    "https://www.linkedin.com/in/aliosmanilik8",
+  ],
+};
 
 export default function Home() {
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-24 px-6 py-24">
+      <JsonLd data={personJsonLd} />
       <Hero />
 
       <ViewTrigger achievementId="about">
