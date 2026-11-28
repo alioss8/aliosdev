@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { ExternalLink, ArrowLeft } from "lucide-react";
+import { ExternalLink, ArrowLeft, BookOpen } from "lucide-react";
 import { projects } from "@/data/projects";
 import { GithubIcon } from "@/components/icons/BrandIcons";
 
@@ -115,6 +115,15 @@ export default async function ProjectDetailPage({
             <GithubIcon className="h-4 w-4" />
             Kod
           </a>
+        )}
+        {project.blogSlug && (
+          <Link
+            href={`/blog/${project.blogSlug}`}
+            className="focus-visible:ring-foreground/40 flex items-center gap-1.5 rounded-sm hover:text-foreground/70 focus-visible:ring-2 focus-visible:outline-none"
+          >
+            <BookOpen size={16} />
+            Blog yazısı
+          </Link>
         )}
       </div>
     </article>

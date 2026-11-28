@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ExternalLink } from "lucide-react";
+import { BookOpen, ExternalLink } from "lucide-react";
 import { GithubIcon } from "@/components/icons/BrandIcons";
 import type { Project } from "@/data/projects";
 import { useScore } from "@/components/providers/ScoreProvider";
@@ -68,6 +68,16 @@ export function ProjectCard({ project }: { project: Project }) {
               <GithubIcon className="h-4 w-4" />
               Kod
             </a>
+          )}
+          {project.blogSlug && (
+            <Link
+              href={`/blog/${project.blogSlug}`}
+              onClick={onProjectClick}
+              className="focus-visible:ring-foreground/40 flex items-center gap-1.5 rounded-sm hover:text-foreground/70 focus-visible:ring-2 focus-visible:outline-none"
+            >
+              <BookOpen size={16} />
+              Blog yazısı
+            </Link>
           )}
         </div>
       </div>
