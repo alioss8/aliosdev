@@ -71,8 +71,12 @@ export default async function BlogPostPage({
     author: { "@type": "Person", name: siteName },
   };
 
+  // break-words: uzun başlık kelimeleri (ör. useSyncExternalStore) ve uzun
+  // inline kod/URL'ler dar ekranda satıra sığmayınca sayfayı yatay
+  // kaydırıyordu; artık gerekirse kelimenin ortasından kırılıyorlar.
+  // Kod blokları (pre) etkilenmez, onlar kendi içlerinde yatay kayar.
   return (
-    <article className="mx-auto max-w-3xl px-6 py-24">
+    <article className="mx-auto max-w-3xl px-6 py-24 break-words">
       <JsonLd data={blogPostingJsonLd} />
       <AchievementOnMount id="blog-post" />
       <div className="flex items-center gap-2 text-sm text-foreground/50">
