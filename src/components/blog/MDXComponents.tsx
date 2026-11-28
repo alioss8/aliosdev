@@ -19,6 +19,9 @@ export const mdxComponents: MDXComponents = {
   ul: (props) => (
     <ul className="mt-4 list-disc space-y-2 pl-6 text-foreground/80" {...props} />
   ),
+  ol: (props) => (
+    <ol className="mt-4 list-decimal space-y-2 pl-6 text-foreground/80" {...props} />
+  ),
   code: (props) => (
     <code
       className="rounded bg-black/5 px-1.5 py-0.5 font-mono text-sm dark:bg-white/10"
