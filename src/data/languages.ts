@@ -5,5 +5,5 @@ export interface LanguageEntry {
 
 export const languages: LanguageEntry[] = [
   { name: "Türkçe", level: "Anadil" },
-  { name: "İngilizce", level: "Orta Seviye (B1)" },
+  { name: "İngilizce", level: "Orta-Üst Seviye (B2)" },
 ];
