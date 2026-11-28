@@ -6,6 +6,8 @@ export interface Project {
   repoUrl?: string;
   liveUrl?: string;
   highlights: string[];
+  /** Projeyi anlatan blog yazısının slug'ı — varsa kartta ve detay sayfasında "Blog yazısı" linki gösterilir. */
+  blogSlug?: string;
   /** Ana sayfada gösterilecek öne çıkan projeler — false/undefined olanlar sadece /projects'te listelenir. */
   featured?: boolean;
 }
@@ -60,6 +62,24 @@ export const projects: Project[] = [
       "Saat dilimine duyarlı gece özeti cron'u ve web push bildirimleri.",
       "Doğal dil komutlarını intent'e çeviren bir komut çubuğu (Gemini API).",
       "Tamamı ücretsiz katmanda çalışacak şekilde tasarlandı: Vercel + Neon PostgreSQL.",
+    ],
+  },
+  {
+    slug: "akilli-ev",
+    title: "Akıllı Ev Uygulaması",
+    description:
+      "Işık, priz ve sıcaklık/nem sensörlerini telefondan ve tarayıcıdan yöneten; mobil (Expo) ve web (Vite) arayüzlerinin aynı TypeScript çekirdeğini paylaştığı akıllı ev uygulaması.",
+    tags: ["React Native", "Expo", "React", "TypeScript", "pnpm monorepo", "Jest", "GitHub Actions"],
+    repoUrl: "https://github.com/alioss8/smart-home-app",
+    blogSlug: "akilli-ev-uygulamasi",
+    featured: true,
+    highlights: [
+      "pnpm monorepo: iş mantığı framework'ten bağımsız bir çekirdek pakette; mobil ve web sadece görünümü yazıyor, React'e bağlantı useSyncExternalStore ile.",
+      "DeviceAdapter arayüzü sayesinde uygulama, gecikme, hata ve sensör gürültüsünü taklit eden sahte bir ESP32 ile çalışıyor; gerçek cihaz (ESP32 + MQTT) ekranlar değişmeden takılabiliyor.",
+      "İyimser güncelleme: düğme anında değişiyor, cihaz komutu reddederse geri alınıyor, kullanıcıya hata gösteriliyor ve telefon titriyor.",
+      "Sahneler ve kenar tetiklemeli otomasyon motoru (\"sıcaklık 23°C'yi geçince lambayı kapat\"): kural, koşul doğru olduğu anda bir kez çalışıyor ve kullanıcının elle kontrolünü ezmiyor.",
+      "Kütüphanesiz sensör grafiği, paketsiz ve tip güvenli TR/EN çeviri, AsyncStorage ile kalıcı ayarlar, Reanimated animasyonları ve ekran okuyucu desteği.",
+      "Vitest + Jest testleri ve her PR'da tip kontrolü, test, web build ve mobil bundle çalıştıran GitHub Actions CI.",
     ],
   },
   {
