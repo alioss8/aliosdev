@@ -250,6 +250,11 @@ Grafik ekran okuyucu için de anlamlı: tek tek çubukları okumak yerine "Sıca
 
 ## Senaryolar ve otomasyon motoru
 
+<figure className="mx-auto mt-8 max-w-xs">
+  <img src="/blog/akilli-ev/scenes.png" alt="Senaryolar ekranı: dört sahne ve iki otomasyon kuralı" className="w-full rounded-2xl border border-black/10 dark:border-white/15" loading="lazy" />
+  <figcaption className="mt-2 text-center text-sm text-foreground/50">Sahneler ve otomasyon kuralları aynı ekranda.</figcaption>
+</figure>
+
 ### Senaryolar
 
 Senaryo, bir isim ve bir eylem listesinden ibaret: "İyi geceler" salonu ve mutfağı kapatıp yatak odası lambasını açıyor. Çalıştırırken zaten doğru durumda olan cihazları atlıyorum:
@@ -295,6 +300,11 @@ Motor da çekirdekte, React'ten bağımsız. Mobil uygulamada onu uygulamanın k
 
 ## Kalıcı ayarlar: usePersistentState
 
+<figure className="mx-auto mt-8 max-w-xs">
+  <img src="/blog/akilli-ev/settings.png" alt="Ayarlar ekranı: tema ve dil seçenekleri" className="w-full rounded-2xl border border-black/10 dark:border-white/15" loading="lazy" />
+  <figcaption className="mt-2 text-center text-sm text-foreground/50">Tema ve dil seçimi cihazda saklanıyor.</figcaption>
+</figure>
+
 Tema, dil ve otomasyon kuralları uygulama kapatılıp açıldığında kaybolmamalı. Bunun için `useState` gibi davranan ama değeri AsyncStorage'a yazan küçük bir hook yazdım:
 
 ```ts
@@ -310,6 +320,11 @@ Bu hook'u yazarken üç soruyu cevapladım:
 Tüm anahtarlar `smart-home:` önekiyle saklanıyor, böylece uygulamanın kaydettiği her şeyi tek seferde temizleyebiliyorum.
 
 ## Paketsiz, tip güvenli çoklu dil
+
+<figure className="mx-auto mt-8 max-w-xs">
+  <img src="/blog/akilli-ev/home-en.png" alt="İngilizce arayüzde ana sayfa" className="w-full rounded-2xl border border-black/10 dark:border-white/15" loading="lazy" />
+  <figcaption className="mt-2 text-center text-sm text-foreground/50">Aynı ana sayfa İngilizce. Arayüz metinleri çevriliyor, cihaz adları ise kullanıcı verisi olduğu için olduğu gibi kalıyor.</figcaption>
+</figure>
 
 Uygulama Türkçe ve İngilizce destekliyor. `i18next` gibi bir kütüphane yerine kendi küçük çözümümü yazdım, çünkü iki dil ve birkaç yüz metin için TypeScript'in kendisi yeterince güçlü bir araç:
 
@@ -345,6 +360,11 @@ Bir uygulamanın "bitmiş" hissettirmesi genellikle mutlu yol dışındaki durum
 **Yükleme durumları.** İlk bağlantı sırasında boş bir ekran ya da dönen bir çember yerine, gerçek kartların şeklinde iskelet (skeleton) kartlar gösteriliyor. İçerik geldiğinde sayfa zıplamıyor.
 
 **Bağlantı kopması.** Bağlantı koptuğunda üstte bir uyarı bandı çıkıyor ve tek dokunuşla yeniden bağlanılabiliyor. Aşağı çekip yenileme de aynı `store.refresh()` metodunu kullanıyor. Yeniden bağlanırken ekrandaki cihazlar kaybolmuyor; kullanıcı son bilinen durumu görmeye devam ediyor.
+
+<figure className="mx-auto mt-8 max-w-xs">
+  <img src="/blog/akilli-ev/offline.png" alt="Bağlantı kopunca ana sayfada çıkan uyarı bandı ve Yeniden bağlan düğmesi" className="w-full rounded-2xl border border-black/10 dark:border-white/15" loading="lazy" />
+  <figcaption className="mt-2 text-center text-sm text-foreground/50">Bağlantı kopunca: son bilinen durum ekranda kalıyor, tek dokunuşla yeniden bağlanılıyor.</figcaption>
+</figure>
 
 **Animasyonlar.** Açma/kapama düğmesi **Reanimated** ile çalışıyor. Önemli nokta, animasyonun JavaScript thread'inde değil **UI thread'inde** çalışması; JS tarafı meşgulken bile (örneğin sensör verisi işlenirken) animasyon takılmıyor. Düğme bir yay (spring) eğrisiyle kayıyor ve rengi iki renk arasında yumuşakça geçiyor.
 
