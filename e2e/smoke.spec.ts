@@ -21,7 +21,7 @@ test.describe("Navigasyon", () => {
     await page.goto("/");
     await page.getByRole("link", { name: "CV" }).click();
     await expect(page).toHaveURL(/\/cv$/);
-    await expect(page.getByRole("heading", { name: "CV", exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Ali Osman Ilık", level: 1 })).toBeVisible();
   });
 
   test("Blog sayfasına gidilebiliyor ve yazılar listeleniyor", async ({
