@@ -9,7 +9,7 @@ import { projects } from "@/data/projects";
 import { skillCategories, skills } from "@/data/skills";
 import { TimelineItem } from "@/components/ui/TimelineItem";
 import { AchievementOnMount } from "@/components/gamification/AchievementOnMount";
-import { PrintButton } from "@/components/ui/PrintButton";
+import { DownloadCvButton } from "@/components/ui/DownloadCvButton";
 import { siteName, siteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -49,7 +49,7 @@ export default function CvPage() {
             ))}
           </ul>
         </div>
-        <PrintButton label="PDF olarak indir" />
+        <DownloadCvButton label="PDF olarak indir" />
       </div>
 
       <section className="flex flex-col gap-3">
