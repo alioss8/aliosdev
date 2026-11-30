@@ -14,7 +14,7 @@ export const experience: ExperienceEntry[] = [
     end: "Günümüz",
     bullets: [
       "Kullanıcıların kendilerine özel web siteleri tasarlayabildiği bir dijital davetiye platformunun frontend geliştirmesini gerçekleştirdim.",
-      "Next.js ve TypeScript kullanarak veri akışını yönetmek ve REST API entegrasyonlarını sağlamak için Backend Geliştirici ile koordineli çalıştım.",
+      "Next.js ve TypeScript ile REST API entegrasyonlarını Backend Geliştirici ile birlikte yaptım.",
       "Kullanıcıların renkleri, fontları ve görselleri gerçek zamanlı olarak özelleştirebildiği bir sürükle-bırak (drag-and-drop) editörü geliştirdim.",
       "Yüksek kaliteli bir kullanıcı deneyimi sağlamak için SEO optimizasyonuna ve mobil uyumluluğa odaklandım.",
     ],
@@ -26,7 +26,7 @@ export const experience: ExperienceEntry[] = [
     end: "Ağustos 2025",
     bullets: [
       "Web uygulamaları üzerinde manuel testler gerçekleştirerek hataları (bug) tespit ettim ve dokümante ettim.",
-      "UI/UX sorunlarını yazılım ekibine raporlayarak ve kodlayarak genel ürün kalitesinin artırılmasına katkıda bulundum.",
+      "UI/UX sorunlarını tespit edip yazılım ekibine raporlayarak genel ürün kalitesinin artırılmasına katkıda bulundum.",
     ],
   },
 ];

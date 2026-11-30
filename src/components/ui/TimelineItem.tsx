@@ -10,7 +10,7 @@ export function TimelineItem({
   bullets?: string[];
 }) {
   return (
-    <div className="flex flex-col gap-2 border-l-2 border-black/10 pl-5 dark:border-white/15">
+    <div className="flex break-inside-avoid flex-col gap-2 border-l-2 border-black/10 pl-5 dark:border-white/15">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <h3 className="font-semibold">{title}</h3>
         <span className="text-sm text-foreground/50">{period}</span>

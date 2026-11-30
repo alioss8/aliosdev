@@ -25,6 +25,16 @@
     --background: #ffffff;
     --foreground: #171717;
   }
+
+  /* CV'nin PDF çıktısı 2 sayfaya sığsın: rem tabanlı tüm ölçüler küçülür. */
+  html {
+    font-size: 12.5px;
+  }
+
+  h2,
+  h3 {
+    break-after: avoid;
+  }
 }
 
 body {

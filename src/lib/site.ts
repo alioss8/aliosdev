@@ -1,2 +1,2 @@
-export const siteUrl = "https://aliosdev.vercel.app";
+export const siteUrl = "https://www.aliosmanilik.dev";
 export const siteName = "Ali Osman Ilık";

@@ -7,7 +7,7 @@ export interface EducationEntry {
 
 export const education: EducationEntry[] = [
   {
-    degree: "Matematik ve Bilgisayar Bilimleri",
+    degree: "Matematik ve Bilgisayar Bilimleri (Lisans)",
     school: "Eskişehir Osmangazi Üniversitesi",
     start: "Ekim 2020",
     end: "Ocak 2026",

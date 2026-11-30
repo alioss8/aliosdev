@@ -1,6 +1,7 @@
 export type SkillCategory =
   | "Diller"
   | "Frontend"
+  | "Mobil & IoT"
   | "Backend & Veri"
   | "Platform"
   | "Araçlar";
@@ -21,7 +22,13 @@ export const skills: Skill[] = [
   { name: "Next.js (App Router)", category: "Frontend" },
   { name: "Tailwind CSS", category: "Frontend" },
   { name: "Redux Toolkit", category: "Frontend" },
+  { name: "Vite", category: "Frontend" },
   { name: "next-intl", category: "Frontend" },
+
+  { name: "React Native", category: "Mobil & IoT" },
+  { name: "Expo", category: "Mobil & IoT" },
+  { name: "Reanimated", category: "Mobil & IoT" },
+  { name: "MQTT", category: "Mobil & IoT" },
 
   { name: "Node.js", category: "Backend & Veri" },
   { name: "Prisma", category: "Backend & Veri" },
@@ -34,6 +41,9 @@ export const skills: Skill[] = [
 
   { name: "Git / GitHub", category: "Araçlar" },
   { name: "GitHub Actions", category: "Araçlar" },
+  { name: "pnpm (monorepo)", category: "Araçlar" },
+  { name: "Jest / Vitest", category: "Araçlar" },
+  { name: "Playwright", category: "Araçlar" },
   { name: "Vercel", category: "Araçlar" },
   { name: "Neon", category: "Araçlar" },
 ];
@@ -41,6 +51,7 @@ export const skills: Skill[] = [
 export const skillCategories: SkillCategory[] = [
   "Diller",
   "Frontend",
+  "Mobil & IoT",
   "Backend & Veri",
   "Platform",
   "Araçlar",
