@@ -8,12 +8,14 @@ export function Hero() {
         Ali Osman Ilık
       </h1>
       <p className="text-lg font-medium text-foreground/80">
-        Frontend Developer
+        Software Engineer · AI Applications
       </p>
       <p className="max-w-xl text-lg text-foreground/70">
-        React.js, Next.js ve TypeScript ile responsive ve ticari web
-        uygulamaları geliştiriyorum — geliştirdiğim ürünler demo olarak değil,
-        canlı ortamda gerçek kullanıcılarla buluşuyor.
+        Next.js ve TypeScript ile canlıda gerçek kullanıcıları olan ürünler
+        geliştiriyorum. Son dönemde LLM entegrasyonu, MCP server&apos;ları ve AI
+        ajanlarıyla çalışıyorum: PixelSquire&apos;da Gemini ile doğal dil
+        komutları, kendi MCP server&apos;ım ve kod tabanlarını haritalayan
+        codegraph bunlardan bazıları.
       </p>
       <div className="mt-2 flex flex-wrap gap-3">
         <Link

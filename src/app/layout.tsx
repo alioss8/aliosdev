@@ -28,15 +28,15 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${siteName} — Frontend Developer`,
+    default: `${siteName} — Software Engineer · AI Applications`,
     template: `%s — ${siteName}`,
   },
   description:
-    "React.js, Next.js ve TypeScript ile responsive ve ticari web uygulamaları geliştiren Frontend Developer Ali Osman Ilık'ın kişisel portfolyo sitesi.",
+    "Next.js, TypeScript ve LLM entegrasyonuyla canlı ürünler geliştiren Software Engineer Ali Osman Ilık'ın kişisel portfolyo sitesi.",
   openGraph: {
-    title: `${siteName} — Frontend Developer`,
+    title: `${siteName} — Software Engineer · AI Applications`,
     description:
-      "React.js, Next.js ve TypeScript ile responsive ve ticari web uygulamaları geliştiren Frontend Developer.",
+      "Next.js, TypeScript ve LLM entegrasyonuyla canlı ürünler geliştiren Software Engineer.",
     url: siteUrl,
     siteName,
     locale: "tr_TR",
@@ -44,9 +44,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteName} — Frontend Developer`,
+    title: `${siteName} — Software Engineer · AI Applications`,
     description:
-      "React.js, Next.js ve TypeScript ile responsive ve ticari web uygulamaları geliştiren Frontend Developer.",
+      "Next.js, TypeScript ve LLM entegrasyonuyla canlı ürünler geliştiren Software Engineer.",
   },
 };
 

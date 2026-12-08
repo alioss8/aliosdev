@@ -31,7 +31,7 @@ export default function CvPage() {
           <p className="text-sm font-medium text-foreground/50 print:hidden">CV</p>
           <h1 className="text-3xl font-semibold tracking-tight">{siteName}</h1>
           <p className="mt-2 text-foreground/60">
-            Frontend Developer · React & React Native
+            Software Engineer · AI Applications
           </p>
           <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-foreground/70">
             {contactLinks.map((link) => (

@@ -13,7 +13,7 @@ const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: siteName,
-  jobTitle: "Frontend Developer",
+  jobTitle: "Software Engineer – AI Applications",
   url: siteUrl,
   email: "mailto:aliosmanilik8@gmail.com",
   knowsAbout: ["React.js", "Next.js", "TypeScript", "Tailwind CSS"],
