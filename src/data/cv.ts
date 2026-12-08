@@ -1,5 +1,5 @@
 export const cvSummary =
-  "React, React Native ve TypeScript ile web ve mobil arayüzler geliştiren Frontend Developer. Canlıda gerçek kullanıcıları olan Next.js projelerinde çalışıyorum; son olarak Expo (React Native) mobil ve React web arayüzlerinin ortak bir TypeScript çekirdeğini paylaştığı, ESP32 + MQTT'ye hazır bir akıllı ev uygulaması geliştirdim.";
+  "Next.js ve TypeScript ile canlıda gerçek kullanıcıları olan ürünler geliştiren Software Engineer. LLM entegrasyonu (Gemini API, Claude), MCP server'ları ve AI ajanlarıyla çalışıyorum; PixelSquire'da doğal dil komutlarını ve kendi MCP server'ımı, ayrıca kod tabanlarını haritalayan codegraph aracını geliştirdim. Şu an Python, RAG ve agentic iş akışları öğreniyorum.";
 
 export interface CvProject {
   /** `projects.ts` içindeki slug — link proje detay sayfasına gider. */

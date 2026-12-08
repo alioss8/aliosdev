@@ -23,7 +23,7 @@ export default function OpengraphImage() {
           Ali Osman Ilık
         </div>
         <div style={{ fontSize: 32, marginTop: 16, color: "#a1a1a1" }}>
-          Frontend Developer
+          Software Engineer · AI Applications
         </div>
         <div style={{ fontSize: 24, marginTop: 40, color: "#a1a1a1" }}>
           React.js · Next.js · TypeScript
