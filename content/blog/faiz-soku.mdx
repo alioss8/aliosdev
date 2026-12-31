@@ -1,0 +1,77 @@
+---
+title: "Faiz Değişirse Bankaya Ne Olur? BDDK Verisiyle Öğrendiklerim"
+date: "2026-12-31"
+summary: "Matematik okudum ama bankacılık bilmiyordum. Faiz değişince bankaların net faiz gelirinin ne olduğunu gösteren bir araç yaparken veride, varsayımlarda ve kendi sezgimde nerelerde yanıldığımı anlatıyorum."
+tags: ["python", "fastapi", "next.js", "veri", "finans"]
+---
+
+Bankalar mevduat toplar, kredi verir. Aldığı faizle ödediği faiz arasındaki farka **net faiz geliri** deniyor. Peki Merkez Bankası faizi 5 puan artırırsa bu fark ne olur?
+
+Kredi faizi de artar, mevduat faizi de. Hangisinin önce arttığı her şeyi değiştiriyor. Bu yazı, bunu öğrenirken yaptığım araç hakkında: [faiz-soku.vercel.app](https://faiz-soku.vercel.app)
+
+<img src="/blog/faiz-soku/ekran.png" alt="Faiz Şoku ekranı: faiz 7 puan düşerse net faiz geliri ilk 12 ayda 38 milyar TL artıyor. Altında etkinin hangi kalemden geldiği ve aylara yayılışı." className="mt-8 w-full rounded-xl" loading="lazy" />
+
+Kodun büyük kısmını Claude yazdı. Ben her adımda önce işin mantığını öğrendim, sorularını cevapladım, anladıktan sonra bir sonraki adıma geçtik. Yanlış cevapladığım da oldu, aşağıda anlatıyorum.
+
+## Önce tek bir soru
+
+Bankacılık terimlerini öğrenirken bütün hesabın tek soruya dayandığını gördüm: **bu kalemin faizi ne zaman yenileniyor?**
+
+24 ay vadeli ihtiyaç kredisi çektiysen taksitin değişmez. Faiz artsa da banka eski faizi almaya devam eder. Ama mevduat 1 ay vadeliyse, vade dolunca müşteri yeni faizi ister. Yani faiz artınca bankanın gideri hemen, geliri yavaş yavaş yükselir.
+
+Kodda karşılığı birkaç satır:
+
+```python
+def rate_in_month(item: Item, month: int, shock_bp: float) -> float:
+    if month <= item.reprices_in:
+        return item.rate  # henüz yenilenmedi, eski faizde kilitli
+    return item.rate + shock_bp / BP_PER_POINT * item.beta
+```
+
+`beta`, piyasa faizi 1 puan oynayınca o kalemin faizinin kaç puan oynadığı. Vadesiz mevduatta sıfır, çünkü banka ona zaten neredeyse faiz ödemiyor.
+
+## Ters cevapladığım soru
+
+Yabancı bankaların vadeli mevduatında kısa vadenin payı Kasım 2023'te %39, Kasım 2025'te %84. "Faiz artarsa hangisinde maliyet daha hızlı yükselir?" sorusuna 2023 dedim. Yanlıştı.
+
+Beni ikna eden örnek kira oldu. Kiralar düştüğünde sözleşmesi yakında bitecek olan hemen rahatlar, bir yıllık sözleşmesi olan eski kirayı ödemeye devam eder. Kiralar artınca tam tersi. Mevduatta kiracı bankanın kendisi: **vade kısaysa değişim çabuk gelir, iyisi de kötüsü de.**
+
+## Veri göründüğü gibi değilmiş
+
+Veriyi BDDK'nın Aylık Bülten'inden aldım. Herkese açık, anahtar istemiyor, 71 ayı çektim. En çok da burada öğrendim.
+
+**Satır numarasına güvenme.** Kredi tablosunda 18. satır 2021'de "Toplam Krediler". Ocak 2022'den sonra aynı satır "Yurt Dışı Yerleşiklere Kullandırılan Krediler". Numarayla okusaydık program hata vermeden yanlış sayı gösterecekti. Artık satırlar adıyla aranıyor, ad tutmazsa program duruyor.
+
+**Sütunun ne ölçtüğünü oku.** Mevduat tablosundaki "1-3 ay" sütununu kalan vade sanmıştık. BDDK'nın açıklama dosyasında ise açılış vadesi yazıyor. 3 ay vadeyle açılmış bir hesabın bitmesine belki bir hafta kaldı. Bu yüzden bu tutarı üç aya eşit yaydık.
+
+**Payla payda aynı şeyi mi ölçüyor?** Tüketici kredilerinin faizi %29, "diğer kredilerin" %73 çıktı. İkisi de gerçekçi değil. Faiz geliriyle kredi tutarı büyük ihtimalle aynı şekilde gruplanmamış. Türlere ayırmak yerine toplam kredinin ortalamasını kullandık, o %35 çıkıyor ve makul.
+
+**Kontrolü kapatma, başka yoldan doğrula.** Program her tablonun başlığındaki aya bakıyor. Rasyo tablosunun başlığında ay yok, o yüzden reddetti. Kontrolü kaldırmak yerine, o tablodaki vadesiz mevduat oranını mevduat tablosundan kendimiz hesaplayıp karşılaştırdık. 71 ayın hepsinde tuttu.
+
+Yazmadan önce çalışan basit kontroller de var: TL ile dövizin toplamı tutuyor mu, bilançonun iki tarafı eşit mi, arada eksik ay var mı? Sorunlu ay veritabanına girmiyor.
+
+## Bilmediğini saklamamak
+
+BDDK her şeyi yayınlamıyor. Ticari kredilerin faizinin ne sıklıkla yenilendiğini mesela bulamadım. Bunları kodun içine gömmek yerine ekrana sürgü olarak koyduk. Bankada çalışan biri "bizde öyle değil" derse kendi değerini girip sonucu görebilir.
+
+Dayanağını bulabildiklerimizi araştırdık. Kredi kartı iyi bir örnek: Borcunu tam ödemeyene ertesi ay yeni faiz işler, orası doğru. Ama kart faizinin tavanını Merkez Bankası belirliyor ve o oran 37 ay boyunca hiç değişmemiş. Politika faizi %50'den %36'ya inerken aylık tavan sadece 0,17 puan inmiş. Modelde kartın etkisi bu yüzden küçük.
+
+## Sonuç
+
+Yabancı sermayeli mevduat bankalarının toplamı, TL taraf, Kasım 2026 verisiyle ilk 12 ay:
+
+- Faiz 5 puan artarsa net faiz geliri yaklaşık **27 milyar TL azalıyor**.
+- Faiz 7 puan düşerse, ki piyasa beklentisi buna yakın, yaklaşık **38 milyar TL artıyor**.
+
+Bu gelir şu an yılda 800 milyar TL civarında, yani etki %3 ile %5 arasında.
+
+Ne kadar güvenilir? Faizi 3 ay içinde yenilenen varlıkların borçlara oranını model %112 buluyor. BDDK, döviz dahil, %121 açıklıyor. Yakın ama aynı değil. Döviz ve swap maliyeti hesapta yok, bilançonun büyümediğini varsayıyoruz. Bu sınırlar sitede de yazıyor. Öğrenmek için yaptığım bir model, yatırım tavsiyesi değil.
+
+## Aklımda kalanlar
+
+- Bütün hesap tek soruya iniyor: bu kalemin faizi ne zaman yenileniyor? Onu oturtunca gerisi geldi.
+- En tehlikeli hata, hata vermeyen hata. 18. satır bunun en güzel örneği.
+- Kodu yapay zekâ yazsa da konuyu öğrenmeden sonucun doğru olup olmadığını anlayamazsın.
+- Varsayımı göstermek modeli zayıflatmıyor. Neyi bilmediğin belli olunca geri kalanını tartışmak kolaylaşıyor.
+
+Arka tarafta Python, FastAPI ve SQLite, ekranda Next.js var. Bankacılıktan anlıyorsan ve yanlış bir varsayım görürsen [bana yaz](/#contact), düzeltmek isterim.
